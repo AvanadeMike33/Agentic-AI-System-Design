@@ -1,46 +1,191 @@
-Agentic AI Systems
-Multi-Agent Technical Issue Analysis and Decision Support System Michele Giammarini 
+# Multi-Agent Technical Issue Analysis and Decision Support System
 
-Project overview
-This project implements a semi-autonomous, rule-based multi-agent workflow for investigating software engineering questions using public GitHub issue data. It separates request classification, technical retrieval and ranking, safety checks, memory, and coordination. The research question is whether such a system can provide useful external evidence while preserving transparent decisions and human oversight.
+**Author:** Michele Giammarini  
 
-Architecture and agent personas
-Orchestrator validates input, classifies, selects an agent from configured persona capabilities, authorizes GitHub read access, executes the technical agent, and records the outcome. ClassifierAgent uses keyword rules for sector (tech, legal, medical, finance, general) and heuristic English/Italian detection. TechAgent retrieves and ranks GitHub issues by keyword overlap. GitHubTool is read-only. SafetyGuard enforces input and action restrictions. MemoryManager stores session-level request records.
+## 1. Project Overview
 
+This project implements a semi-autonomous multi-agent AI system
+designed to investigate software engineering issues using real
+GitHub data and Large Language Models (LLMs).
 
+The system combines LLM-based reasoning, external API access,
+persona-aware agent coordination, session memory, and operational
+safety controls.
 
+The workflow operates in read-only mode and does not perform
+automated repository modifications or external publishing.
 
+## 2. Research Question
 
-Architecture diagram reproduced from the project notebook.
+Can LLM-powered agents support evidence-based technical
+decision-making while maintaining transparent coordination,
+controlled tool access, and human oversight?
 
-Implementation choices
-Python, Requests, and the GitHub REST API are used without an LLM API. The configured request timeout is 15 seconds, the initial issue sample is limited to 5 open recently updated entries, and user input is limited to 500 characters. Retrieved pull requests are excluded. The system never modifies repositories or publishes messages.
- 
-Evaluation, evidence and limitations
-Observed notebook outputs, not an independent production benchmark
+## 3. System Architecture
 
-Real-world technical test
-For “Why does pandas groupby rolling correlation return incorrect values?”, the workflow classified the request as tech/en, selected TechAgent via persona-aware routing, authorized GitHub read-only access, and returned three public issues. The output recorded success and a six-step decision log.
+The system consists of the following components:
 
-Issue	Observed title / relationship	Score
-#73279	groupby().rolling().corr() uses values from another group	4
-#59350	groupby then resample with unordered index	2
-#57312	sort_values consistency; only loosely related	1
-A second technical request about a Python DataFrame merge error also returned success, but its top-ranked issue concerned sort_values. This shows that a positive keyword-overlap score does not guarantee semantic relevance.
+### ClassifierAgent
+- Uses an LLM to classify user requests.
+- Identifies the request sector and language.
+- Produces structured JSON output.
+- Supports technical requests.
 
-Safety and end-to-end checks
-•	Unsupported medical and legal requests returned unsupported; no operational agent was selected.
-•	Empty input and a 600-character input returned rejected.
-•	Removing TechAgent’s GitHub retrieval capability returned blocked.
-•	An unauthorized forum_publish action was denied; a controlled GitHubTool failure returned tool_error without invented issue data.
-•	The five-request end-to-end run increased session memory from 6 to 10 records (four new records); the rejected empty request was not saved.
+### TechAgent
+- Uses an LLM to analyze real GitHub issues.
+- Identifies potentially relevant issues.
+- Generates technical summaries and reasoning.
+- Reports limitations and uncertainty.
+- Validates referenced issue numbers against retrieved data.
 
-Limitations and human oversight
-Only TechAgent is operational for external retrieval. Sector and language classification are heuristic, and the issue sample is small and sorted by recent updates rather than searched across the repository. Ranking relies on lexical overlap and can produce irrelevant matches. GitHub issue discussions are contextual evidence, not verified fixes. Memory is not persistent; testing covers a small number of scenarios and does not establish production reliability. Any future write, publication, messaging, or consequential action requires human review.
+### Orchestrator
+- Coordinates the multi-agent workflow.
+- Performs persona-aware agent routing.
+- Authorizes external tool access.
+- Records workflow decisions.
 
+### GitHubTool
+- Retrieves public GitHub issues through the REST API.
+- Excludes pull requests.
+- Operates in read-only mode.
 
-The notebook demonstrates a functioning semi-autonomous coordination pipeline with real public data, explicit routing, safety controls, and traceable outcomes. The controlled tests show that unsupported requests and tool failures receive bounded responses. Persona configuration affects routing decisions rather than serving only as documentation. However, relevance quality and limited retrieval coverage constrain practical usefulness. Future work should improve issue search, semantic ranking, repeatable evaluation, and persistent audit storage before deployment.
+### SafetyGuard
+- Validates incoming requests.
+- Blocks unauthorized operations.
+- Prevents automated publishing.
 
-References 
-GitHub. (n.d.). REST API endpoints for issues. https://docs.github.com/en/rest/issues/issues
-pandas-dev. (n.d.). pandas: Issues [GitHub repository]. https://github.com/pandas-dev/pandas/issues Python Software Foundation. (n.d.). Python documentation. https://docs.python.org/3/
+### MemoryManager
+- Stores session-level interaction records.
+- Tracks processing status and issue references.
+- Supports workflow traceability.
+
+## 4. Technologies
+
+- Python
+- OpenAI-compatible API
+- Udacity LLM proxy
+- GPT-4o-mini
+- GitHub REST API
+- Requests
+- Jupyter Notebook
+
+## 5. Installation
+
+Install the project dependencies:
+
+```bash
+pip install openai requests
+```
+
+The exact dependency versions should be recorded in
+`requirements.txt`.
+
+## 6. API Configuration
+
+The project uses the Udacity OpenAI-compatible endpoint:
+
+https://openai.vocareum.com/v1
+
+Configure the API key as an environment variable.
+
+For Windows PowerShell:
+
+```powershell
+$env:UDACITY_OPENAI_API_KEY = Read-Host "Enter Udacity API key"
+```
+
+Never hardcode API credentials in the notebook.
+
+## 7. Running the Project
+
+1. Install the required dependencies.
+2. Configure the Udacity API key.
+3. Open `agentic_system.ipynb` in Jupyter Notebook.
+4. Select **Kernel → Restart & Run All**.
+5. Review the generated technical analysis and decision log.
+
+The workflow requires network access to the Udacity LLM
+endpoint and the public GitHub REST API.
+
+## 8. Example Request
+
+```text
+Why does pandas groupby rolling correlation return incorrect values?
+```
+
+The workflow:
+
+1. Validates the request.
+2. Classifies the request using an LLM.
+3. Selects TechAgent through persona-aware routing.
+4. Authorizes read-only GitHub retrieval.
+5. Retrieves real GitHub issues.
+6. Generates an LLM-assisted technical analysis.
+7. Saves the result in session memory.
+8. Returns the response and decision log.
+
+A recorded execution completed successfully and identified
+GitHub issue #73279 as relevant.
+
+## 9. Testing and Evaluation
+
+The notebook includes tests for:
+
+- LLM connection.
+- LLM request classification.
+- Real GitHub issue retrieval.
+- LLM-powered technical analysis.
+- Persona-aware routing.
+- Input validation.
+- Unauthorized action blocking.
+- Session memory.
+- End-to-end execution.
+- Controlled GitHub API failure.
+
+The recorded tests demonstrate functional execution but
+do not constitute a formal accuracy or reliability benchmark.
+
+## 10. Safety and Human Oversight
+
+The system follows a controlled-autonomy approach.
+
+- GitHub access is read-only.
+- Unsupported requests receive controlled fallback responses.
+- Unauthorized external actions are blocked.
+- Tool failures are handled without fabricating issue evidence.
+- Consequential external actions require human approval.
+
+## 11. Limitations
+
+- LLM classifications may be incorrect.
+- GitHub retrieval covers a limited sample of recently updated issues.
+- Retrieved issues may not be semantically relevant.
+- LLM-generated reasoning is not independently verified.
+- Session memory is not persistent.
+- API availability may affect execution.
+- Production reliability has not been established.
+
+## 12. Future Improvements
+
+Potential improvements include:
+
+- Semantic GitHub issue search.
+- Systematic relevance evaluation.
+- Stronger JSON schema validation.
+- Persistent memory and audit logging.
+- Additional specialized agents.
+- Human approval workflows.
+
+## 13. References
+
+Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I.,
+Narasimhan, K. R., & Cao, Y. (2023).
+ReAct: Synergizing reasoning and acting in language models.
+International Conference on Learning Representations.
+https://mlanthology.org/iclr/2023/yao2023iclr-react/
+
+GitHub REST API documentation:
+https://docs.github.com/en/rest/issues/issues
+
+Python documentation:
+https://docs.python.org/3/
