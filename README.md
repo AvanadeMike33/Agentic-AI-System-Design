@@ -2,7 +2,7 @@
 
 **Author:** Michele Giammarini  
 
-## 1. Project Overview
+## . Project Overview
 
 This project implements a semi-autonomous multi-agent AI system
 designed to investigate software engineering issues using real
@@ -15,13 +15,13 @@ safety controls.
 The workflow operates in read-only mode and does not perform
 automated repository modifications or external publishing.
 
-## 2. Research Question
+## . Research Question
 
 Can LLM-powered agents support evidence-based technical
 decision-making while maintaining transparent coordination,
 controlled tool access, and human oversight?
 
-## 3. System Architecture
+## . System Architecture
 
 The system consists of the following components:
 
@@ -59,7 +59,7 @@ The system consists of the following components:
 - Tracks processing status and issue references.
 - Supports workflow traceability.
 
-## 4. Technologies
+## . Technologies
 
 - Python
 - OpenAI-compatible API
@@ -69,7 +69,7 @@ The system consists of the following components:
 - Requests
 - Jupyter Notebook
 
-## 5. Installation
+## . Installation
 
 Install the project dependencies:
 
@@ -96,7 +96,7 @@ $env:UDACITY_OPENAI_API_KEY = Read-Host "Enter Udacity API key"
 
 Never hardcode API credentials in the notebook.
 
-## 7. Running the Project
+## . Running the Project
 
 1. Install the required dependencies.
 2. Configure the Udacity API key.
@@ -107,7 +107,7 @@ Never hardcode API credentials in the notebook.
 The workflow requires network access to the Udacity LLM
 endpoint and the public GitHub REST API.
 
-## 8. Example Request
+## . Example Request
 
 ```text
 Why does pandas groupby rolling correlation return incorrect values?
@@ -127,7 +127,7 @@ The workflow:
 A recorded execution completed successfully and identified
 GitHub issue #73279 as relevant.
 
-## 9. Testing and Evaluation
+## . Testing and Evaluation
 
 The notebook includes tests for:
 
@@ -145,7 +145,7 @@ The notebook includes tests for:
 The recorded tests demonstrate functional execution but
 do not constitute a formal accuracy or reliability benchmark.
 
-## 10. Safety and Human Oversight
+## . Safety and Human Oversight
 
 The system follows a controlled-autonomy approach.
 
@@ -155,7 +155,7 @@ The system follows a controlled-autonomy approach.
 - Tool failures are handled without fabricating issue evidence.
 - Consequential external actions require human approval.
 
-## 11. Limitations
+## . Limitations
 
 - LLM classifications may be incorrect.
 - GitHub retrieval covers a limited sample of recently updated issues.
@@ -165,7 +165,7 @@ The system follows a controlled-autonomy approach.
 - API availability may affect execution.
 - Production reliability has not been established.
 
-## 12. Future Improvements
+## . Future Improvements
 
 Potential improvements include:
 
@@ -176,7 +176,7 @@ Potential improvements include:
 - Additional specialized agents.
 - Human approval workflows.
 
-## 13. References
+## . References
 
 Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I.,
 Narasimhan, K. R., & Cao, Y. (2023).
